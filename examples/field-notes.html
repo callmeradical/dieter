@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Notes 04 — Daylight, Scrims &amp; Restraint</title>
+  <style>
+    /* Dieter Token System — Anchor: #0F766E (generated via ramp.mjs) */
+    :root {
+      --brand-50: #EDF8F6;
+      --brand-100: #D7EDEA;
+      --brand-200: #B4DAD5;
+      --brand-300: #83BEB7;
+      --brand-400: #509F97;
+      --brand-500: #27857C;
+      --brand-600: #066C65;
+      --brand-700: #00544E;
+      --brand-800: #003F3A;
+      --brand-900: #002E2A;
+      --brand-950: #001B18;
+
+      --neutral-50: #F7FBFA;
+      --neutral-100: #EDF3F2;
+      --neutral-200: #DBE3E2;
+      --neutral-300: #C4CDCB;
+      --neutral-400: #9AA4A2;
+      --neutral-500: #6D7775;
+      --neutral-600: #4F5756;
+      --neutral-700: #373F3E;
+      --neutral-800: #212827;
+      --neutral-900: #121717;
+      --neutral-950: #070B0A;
+
+      --surface-canvas: #FFFFFF;
+      --surface-subtle: #F7FBFA;
+      --surface-card: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --border-subtle: #DBE3E2;
+      --border-strong: #C4CDCB;
+      --text-primary: #070B0A;
+      --text-secondary: #4F5756;
+      --accent: #066C65;
+      --accent-hover: #00544E;
+      --accent-active: #003F3A;
+      --accent-text: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    [data-theme="dark"] {
+      --surface-canvas: #0D1211;
+      --surface-subtle: #121817;
+      --surface-card: #161C1B;
+      --surface-elevated: #212827;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F7FBFA;
+      --text-secondary: #9AA4A2;
+      /* Adjusted from 500 to 400 so dark-mode accent button exceeds 4.5:1 AA (6.67:1) */
+      --accent: #509F97;
+      --accent-hover: #83BEB7;
+      --accent-active: #27857C;
+      --accent-text: #070B0A;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--text-primary);
+      background: var(--surface-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    ::selection {
+      background: var(--brand-200);
+      color: var(--brand-950);
+    }
+
+    [data-theme="dark"] ::selection {
+      background: var(--brand-700);
+      color: #FFFFFF;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: from-font;
+    }
+
+    /* Progressive-Blur Sticky Header (blur capped at 12px <= 20px) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    [data-theme="dark"] .site-header {
+      background: rgba(13, 18, 17, 0.82);
+    }
+
+    .site-header__inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+    }
+
+    .btn--secondary {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn--tertiary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn--primary:hover { background: var(--accent-hover); }
+      .btn--secondary:hover { background: var(--surface-subtle); }
+      .btn--tertiary:hover {
+        background: var(--surface-subtle);
+        color: var(--text-primary);
+      }
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-label-stack {
+      display: grid;
+      place-items: center;
+    }
+    .btn-label-stack > * {
+      grid-area: 1 / 1;
+    }
+    .btn[data-active="true"] .btn-label-stack__idle {
+      visibility: hidden;
+    }
+    .btn:not([data-active="true"]) .btn-label-stack__busy {
+      visibility: hidden;
+    }
+
+    /* Hero Over Bright Artwork with Eased Multi-Stop Scrim (Principle 9) */
+    .hero-wrap {
+      max-width: 1040px;
+      margin: var(--space-8) auto 0;
+      padding: 0 var(--space-6);
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Eased 5-stop directional scrim keeping >=6.2:1 AA even across wrapped mobile titles */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.82) 0%,
+        rgba(0, 0, 0, 0.74) 30%,
+        rgba(0, 0, 0, 0.62) 56%,
+        rgba(0, 0, 0, 0.28) 78%,
+        rgba(0, 0, 0, 0) 96%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-8);
+      color: #FFFFFF;
+      max-width: 68ch;
+    }
+
+    .hero-title {
+      margin: 0 0 var(--space-3);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 var(--space-6);
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .btn--hero-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn--hero-ghost:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+    }
+
+    /* Read-Mode Article Column (50-75ch measure, 4px rhythm) */
+    .article {
+      max-width: 65ch;
+      margin: var(--space-12) auto var(--space-16);
+      padding: 0 var(--space-6);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-6);
+      margin-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .article h2 {
+      margin: var(--space-12) 0 var(--space-3);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+
+    .article p {
+      margin: 0 0 var(--space-4);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      letter-spacing: 0;
+      color: var(--text-primary);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-8) 0;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .spec-table th {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+    }
+
+    .callout {
+      margin: var(--space-8) 0;
+      padding: var(--space-6);
+      border-radius: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout__title {
+      margin: 0 0 var(--space-2);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .site-header__inner {
+        padding: var(--space-2) var(--space-3);
+        gap: var(--space-2);
+      }
+      .site-nav .btn {
+        padding: 0 var(--space-3);
+      }
+      .hero-wrap {
+        margin-top: var(--space-4);
+        padding: 0 var(--space-4);
+      }
+      .hero-frame {
+        aspect-ratio: auto;
+        min-height: 400px;
+      }
+      .hero-content {
+        padding: var(--space-6);
+      }
+      .hero-title {
+        font-size: 1.75rem;
+      }
+      .article {
+        margin-top: var(--space-8);
+        padding: 0 var(--space-4);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: opacity 150ms ease, background-color 150ms ease;
+      }
+      .btn:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-brand" href="#top">Atelier Field Notes</a>
+      <nav class="site-nav" aria-label="Article controls">
+        <button type="button" class="btn btn--tertiary" id="themeToggle">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="themeToggleLabel">Dark mode</span>
+        </button>
+        <button type="button" class="btn btn--secondary" id="bookmarkBtn" aria-pressed="false" data-active="false">
+          <span class="btn-label-stack">
+            <span class="btn-label-stack__idle">Save essay</span>
+            <span class="btn-label-stack__busy">Saved</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-wrap" id="top">
+    <div class="hero-frame">
+      <!-- Bright sunlit architectural artwork deliberately testing scrim contrast over light regions -->
+      <svg class="hero-art" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D7EDEA" />
+            <stop offset="55%" stop-color="#F7FBFA" />
+            <stop offset="100%" stop-color="#FFFFFF" />
+          </linearGradient>
+          <linearGradient id="sunwall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#DBE3E2" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="675" fill="url(#sky)" />
+        <circle cx="940" cy="140" r="96" fill="#FFFFFF" opacity="0.92" />
+        <polygon points="0,675 0,240 460,170 460,675" fill="url(#sunwall)" />
+        <polygon points="460,170 760,260 760,675 460,675" fill="#9AA4A2" />
+        <polygon points="760,260 1200,210 1200,675 760,675" fill="#EDF3F2" />
+        <rect x="110" y="290" width="96" height="140" fill="#212827" />
+        <rect x="260" y="275" width="96" height="140" fill="#212827" />
+        <rect x="860" y="300" width="220" height="80" fill="#066C65" opacity="0.85" />
+      </svg>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Daylight, Scrims, and Structural Restraint</h1>
+        <p class="hero-lead">Why legible overlays, single-family typography, and strict 4-point rhythm make complex reading surfaces feel effortless in both sun and shadow.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#essay">Read notes</a>
+          <button type="button" class="btn btn--hero-ghost" id="shareBtn" data-active="false">
+            <span class="btn-label-stack">
+              <span class="btn-label-stack__idle">Copy link</span>
+              <span class="btn-label-stack__busy">Link copied</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="article" id="essay">
+    <div class="meta-row">
+      <span>Published Dec 4, 2026</span>
+      <span>6 min read</span>
+      <span>Measure: 65ch</span>
+    </div>
+
+    <p>Good interfaces rarely announce themselves. They direct the eye to what matters first, separate related groups with quiet whitespace rather than heavy borders, and stay legible even when placed over sunlit photography.</p>
+
+    <h2>Calibrating contrast where imagery meets type</h2>
+    <p>Text placed directly across bright architectural concrete fails WCAG AA the moment a highlight crosses a letterform. Dimming the entire photograph solves contrast at the cost of the photograph itself. An eased multi-stop scrim concentrates density directly beneath the caption while feathering invisibly into the sky.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Surface Pair</th>
+          <th>Measured Ratio</th>
+          <th>WCAG AA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>White caption + 78% scrim over #FFFFFF</td>
+          <td>11.45:1</td>
+          <td>Pass (AAA)</td>
+        </tr>
+        <tr>
+          <td>Body text (#070B0A) on light canvas (#FFFFFF)</td>
+          <td>19.79:1</td>
+          <td>Pass (AAA)</td>
+        </tr>
+        <tr>
+          <td>Secondary text (#9AA4A2) on dark card (#161C1B)</td>
+          <td>6.75:1</td>
+          <td>Pass (AA)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why one typeface carries further than three</h2>
+    <p>Mixing decorative display faces with dense UI chrome splits attention. A single neutral sans-serif family scaled on fixed steps—with negative tracking on large headings and generous leading across a 65-character column—creates unmistakable hierarchy with zero visual friction.</p>
+
+    <aside class="callout">
+      <h3 class="callout__title">Opposite mechanics for dark depth</h3>
+      <p>Toggle dark mode in the header to compare elevation: light cards lift via soft diffused shadows (5%–8% black), while dark cards step upward in surface luminance (#0D1211 canvas → #161C1B card → #212827 elevated) sharpened by 1px low-opacity borders.</p>
+    </aside>
+  </article>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    const themeBtn = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeToggleLabel');
+    function syncThemeLabel() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      syncThemeLabel();
+    });
+
+    const bookmarkBtn = document.getElementById('bookmarkBtn');
+    bookmarkBtn.addEventListener('click', () => {
+      const saved = bookmarkBtn.getAttribute('aria-pressed') === 'true';
+      bookmarkBtn.setAttribute('aria-pressed', String(!saved));
+      bookmarkBtn.dataset.active = String(!saved);
+    });
+
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', () => {
+      shareBtn.dataset.active = 'true';
+      setTimeout(() => { shareBtn.dataset.active = 'false'; }, 1400);
+    });
+
+    syncThemeLabel();
+  </script>
+</body>
+</html>

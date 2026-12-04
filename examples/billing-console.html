@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Team &amp; Billing Console</title>
+  <style>
+    /* Dieter Token System — Anchor: #2563EB (generated via ramp.mjs) */
+    :root {
+      --brand-50: #F0F5FF;
+      --brand-100: #DCE8FF;
+      --brand-200: #B9D2FF;
+      --brand-300: #87B0FF;
+      --brand-400: #4F89FF;
+      --brand-500: #2968F0;
+      --brand-600: #154FCF;
+      --brand-700: #0739A9;
+      --brand-800: #032A83;
+      --brand-900: #031E60;
+      --brand-950: #01103E;
+
+      --neutral-50: #F9FAFD;
+      --neutral-100: #EFF2F6;
+      --neutral-200: #DEE1E7;
+      --neutral-300: #C7CBD1;
+      --neutral-400: #9EA2A9;
+      --neutral-500: #71757C;
+      --neutral-600: #52555C;
+      --neutral-700: #3A3D43;
+      --neutral-800: #24262B;
+      --neutral-900: #14161A;
+      --neutral-950: #090A0D;
+
+      --surface-canvas: #F9FAFD;
+      --surface-subtle: #EFF2F6;
+      --surface-card: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --border-subtle: #DEE1E7;
+      --border-strong: #C7CBD1;
+      --text-primary: #090A0D;
+      --text-secondary: #52555C;
+      --accent: #154FCF;
+      --accent-hover: #0739A9;
+      --accent-active: #032A83;
+      --accent-text: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.10), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+
+      --success-fg: #15803D;
+      --success-bg: #F0FDF4;
+      --success-border: #BBF7D0;
+      --error-fg: #B91C1C;
+      --error-bg: #FEF2F2;
+      --error-border: #FECACA;
+      --warning-fg: #B45309;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FDE68A;
+      --info-fg: #1D4ED8;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+
+      /* 4px Spacing Scale */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+
+      /* Single Sans-Serif Family */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Strong Custom Curves */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    [data-theme="dark"] {
+      --surface-canvas: #0F1114;
+      --surface-subtle: #14171C;
+      --surface-card: #181B1F;
+      --surface-elevated: #24272C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F9FAFD;
+      --text-secondary: #9EA2A9;
+      --accent: #2968F0;
+      --accent-hover: #4F89FF;
+      --accent-active: #154FCF;
+      --accent-text: #FFFFFF;
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: none;
+      --success-fg: #4ADE80;
+      --success-bg: #052E16;
+      --success-border: rgba(74, 222, 128, 0.24);
+      --error-fg: #F87171;
+      --error-bg: #450A0A;
+      --error-border: rgba(248, 113, 113, 0.24);
+      --warning-fg: #FBBF24;
+      --warning-bg: #451A03;
+      --warning-border: rgba(251, 191, 36, 0.24);
+      --info-fg: #60A5FA;
+      --info-bg: #172554;
+      --info-border: rgba(96, 165, 250, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--text-primary);
+      background: var(--surface-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Browser-surface craft */
+    ::selection {
+      background: var(--brand-200);
+      color: var(--brand-950);
+    }
+
+    [data-theme="dark"] ::selection {
+      background: var(--brand-700);
+      color: #FFFFFF;
+    }
+
+    input, textarea {
+      caret-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: from-font;
+    }
+
+    .numeric {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--surface-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding: var(--space-6) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 var(--space-2);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-item:hover {
+        background: var(--surface-card);
+        color: var(--text-primary);
+      }
+    }
+
+    .nav-item[aria-current="page"] {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-item[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .main {
+      padding: var(--space-8) var(--space-8) 96px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    /* Top Header & 3-Tier Action Hierarchy */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-8);
+    }
+
+    .page-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      max-width: 60ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    /* 3-Tier Buttons with Full State Matrix */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform 150ms var(--ease-out);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn--secondary {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn--tertiary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .btn--icon {
+      min-width: 44px;
+      padding: 0 var(--space-2);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn--primary:hover:not(:disabled) { background: var(--accent-hover); }
+      .btn--secondary:hover:not(:disabled) { background: var(--surface-subtle); }
+      .btn--tertiary:hover:not(:disabled) {
+        background: var(--surface-subtle);
+        color: var(--text-primary);
+      }
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      filter: grayscale(40%);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-label-stack {
+      display: grid;
+      place-items: center;
+    }
+    .btn-label-stack > * {
+      grid-area: 1 / 1;
+    }
+    .btn[data-loading="true"] .btn-label-stack__idle {
+      visibility: hidden;
+    }
+    .btn:not([data-loading="true"]) .btn-label-stack__busy {
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 550ms linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Billing Summary Strip (single panel, no nested cards) */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-8);
+      overflow: hidden;
+    }
+
+    .summary-cell {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .summary-cell + .summary-cell {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .summary-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .summary-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .summary-meta {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* Section & Member List Panel */
+    .panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-8);
+    }
+
+    .panel-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .panel-count {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* Tabs with Active Indicator */
+    .tabs {
+      display: inline-flex;
+      gap: var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 var(--space-6);
+      width: 100%;
+    }
+
+    .tab {
+      position: relative;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 150ms ease;
+    }
+
+    .tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+
+    .tab[aria-selected="true"] {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* Member Rows (Resilient to Worst-Case Data) */
+    .member-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .member-row:last-child {
+      border-bottom: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-100);
+      color: var(--brand-800);
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .avatar {
+      background: var(--brand-900);
+      color: var(--brand-200);
+    }
+
+    .member-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .member-email {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
+
+    .member-role {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-shrink: 0;
+    }
+
+    /* Semantic Status Badges (Hue + Icon + Label) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .status-badge--active {
+      color: var(--success-fg);
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .status-badge--invited {
+      color: var(--warning-fg);
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .status-badge--suspended {
+      color: var(--error-fg);
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: var(--space-12) var(--space-6);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      max-width: 44ch;
+    }
+
+    /* Invite Form with Reserved Validation Slot (Zero CLS) */
+    .invite-form {
+      padding: var(--space-6);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px auto;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-width: 0;
+    }
+
+    .field__label {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .field__input {
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .field__input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .field__input[aria-invalid="true"] {
+      border-color: var(--error-fg);
+    }
+
+    .field__error {
+      min-height: 20px;
+      font-size: 0.8125rem;
+      color: var(--error-fg);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .form-submit-wrap {
+      padding-top: 24px;
+    }
+
+    /* Trigger-Anchored Popover (Escapes overflow via fixed positioning) */
+    .popover {
+      position: fixed;
+      min-width: 200px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: var(--space-2);
+      z-index: 40;
+      transform-origin: top right;
+      opacity: 1;
+      transform: scale(1);
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .popover[hidden] {
+      display: none;
+    }
+
+    .popover[data-entering="true"] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .popover-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .popover-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .popover-item:hover {
+        background: var(--surface-subtle);
+      }
+    }
+
+    .popover-item--danger {
+      color: var(--error-fg);
+    }
+
+    /* Zero-Animation Keyboard Command Palette (100+/day frequency gate) */
+    dialog.cmd-palette {
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-lg);
+      width: min(520px, calc(100vw - 32px));
+    }
+
+    dialog.cmd-palette::backdrop {
+      background: rgba(9, 10, 13, 0.45);
+    }
+
+    .cmd-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 var(--space-4);
+      border: 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+    }
+
+    .cmd-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .cmd-hint {
+      padding: var(--space-3) var(--space-4);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast (@starting-style entry, exits same edge) */
+    .toast-region {
+      position: fixed;
+      right: var(--space-6);
+      bottom: 72px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 220ms var(--ease-out), transform 280ms var(--ease-out);
+      @starting-style {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+    }
+
+    /* Dev-only Dieter-Stress Switcher */
+    .stress-bar {
+      position: fixed;
+      left: 50%;
+      bottom: var(--space-4);
+      transform: translateX(-50%);
+      background: #E5E7EB;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 4px;
+      z-index: 60;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .stress-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #1F2937;
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stress-btn:focus-visible {
+      outline: 2px solid #154FCF;
+      outline-offset: 2px;
+    }
+
+    .stress-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: #090A0D;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Responsive Adaptation */
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: var(--space-4);
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .sidebar-footer {
+        display: none;
+      }
+      .main {
+        padding: var(--space-6) var(--space-4) 96px;
+      }
+      .summary-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary-cell + .summary-cell {
+        border-left: 0;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .invite-form {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-submit-wrap {
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .member-row {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        column-gap: var(--space-4);
+        row-gap: var(--space-3);
+        align-items: start;
+      }
+      .member-meta {
+        grid-column: 2;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .popover,
+      .toast {
+        transition: opacity 150ms ease, background-color 150ms ease;
+      }
+      .btn:active:not(:disabled),
+      .popover[data-entering="true"],
+      .toast {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>Meridian Cloud</span>
+      </div>
+      <nav>
+        <ul class="nav-list">
+          <li><a class="nav-item" href="#overview">Overview</a></li>
+          <li><a class="nav-item" href="#members" aria-current="page">Team &amp; Seats</a></li>
+          <li><a class="nav-item" href="#invoices">Invoices</a></li>
+          <li><a class="nav-item" href="#security">Access Controls</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn--secondary" id="openCmdBtn">Quick Jump (Ctrl+K)</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Team &amp; Billing</h1>
+          <p class="page-subtitle">Manage workspace seats, pending invitations, and monthly plan spend.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn--tertiary" id="themeToggle">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="themeToggleLabel">Dark mode</span>
+          </button>
+          <button type="button" class="btn btn--secondary" id="exportBtn" disabled>Export CSV</button>
+          <button type="button" class="btn btn--primary" id="scrollInviteBtn">Invite member</button>
+        </div>
+      </header>
+
+      <section class="summary-strip" aria-label="Billing metrics">
+        <div class="summary-cell">
+          <span class="summary-label">Monthly spend</span>
+          <span class="summary-value numeric" id="metricSpend">$1,440.00</span>
+          <span class="summary-meta">Next invoice Jan 1, 2027</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-label">Active seats</span>
+          <span class="summary-value numeric" id="metricSeats">4 / 10</span>
+          <span class="summary-meta" id="metricSeatsMeta">6 seats remaining</span>
+        </div>
+        <div class="summary-cell">
+          <span class="summary-label">Plan status</span>
+          <span class="summary-value">Scale Annual</span>
+          <span class="summary-meta">Auto-renew enabled</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="members-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="members-heading">Workspace members</h2>
+            <div class="panel-count numeric" id="memberCountLabel">4 members</div>
+          </div>
+          <button type="button" class="btn btn--secondary" id="copyBillingIdBtn">
+            <span class="btn-label-stack">
+              <span class="btn-label-stack__idle">Copy billing ID</span>
+              <span class="btn-label-stack__busy">Copied ID</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Filter members">
+          <button type="button" class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="active">Active</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="invited">Pending</button>
+        </div>
+
+        <ul class="member-list" id="memberList"></ul>
+      </section>
+
+      <section class="panel" id="inviteSection" aria-labelledby="invite-heading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="invite-heading">Send seat invitation</h2>
+            <div class="panel-count">Invitations expire after 7 days.</div>
+          </div>
+        </div>
+        <form class="invite-form" id="inviteForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="inviteEmail">Work email</label>
+            <input
+              class="field__input"
+              id="inviteEmail"
+              name="email"
+              type="email"
+              placeholder="name@company.com"
+              aria-describedby="inviteError"
+            />
+            <span class="field__error" id="inviteError" role="alert"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inviteRole">Role</label>
+            <select class="field__input" id="inviteRole" name="role">
+              <option value="Member">Member</option>
+              <option value="Billing Admin">Billing Admin</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+            <span class="field__error" aria-hidden="true"></span>
+          </div>
+          <div class="form-submit-wrap">
+            <button type="submit" class="btn btn--primary" id="inviteSubmitBtn">
+              <span class="btn-label-stack">
+                <span class="btn-label-stack__idle">Send invite</span>
+                <span class="btn-label-stack__busy"><span class="spinner" aria-hidden="true"></span> Sending…</span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Trigger-anchored popover -->
+  <div class="popover" id="rowPopover" role="menu" hidden>
+    <button type="button" class="popover-item" role="menuitem" data-action="resend">Resend invitation</button>
+    <button type="button" class="popover-item" role="menuitem" data-action="role">Change role</button>
+    <button type="button" class="popover-item popover-item--danger" role="menuitem" data-action="remove">Revoke seat</button>
+  </div>
+
+  <!-- Zero-animation command palette (100+/day shortcut) -->
+  <dialog class="cmd-palette" id="cmdDialog" aria-label="Quick command jump">
+    <input class="cmd-input" id="cmdInput" type="search" placeholder="Jump to section or action…" />
+    <div class="cmd-hint">
+      <span>Press Esc to close</span>
+      <span>Instant open — zero animation</span>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- Dev-only Dieter-Stress Fixture Switcher -->
+  <div class="stress-bar" role="group" aria-label="Fixture dataset switcher">
+    <button type="button" class="stress-btn" data-dataset="demo" aria-pressed="true">Demo</button>
+    <button type="button" class="stress-btn" data-dataset="worst" aria-pressed="false">Worst case</button>
+    <button type="button" class="stress-btn" data-dataset="one" aria-pressed="false">One</button>
+    <button type="button" class="stress-btn" data-dataset="empty" aria-pressed="false">Empty</button>
+  </div>
+
+  <script>
+    const DATASETS = {
+      demo: {
+        spend: 1440,
+        seatLimit: 10,
+        members: [
+          { name: 'Hannah Lindqvist', email: 'hannah@meridian.io', role: 'Workspace Owner', status: 'active' },
+          { name: 'Devon Park', email: 'devon@meridian.io', role: 'Staff Engineer', status: 'active' },
+          { name: 'Priya Nair', email: 'priya@meridian.io', role: 'Billing Admin', status: 'invited' },
+          { name: 'Tomasz Zielinski', email: 'tomasz@meridian.io', role: 'Security Auditor', status: 'active' },
+        ],
+      },
+      worst: {
+        spend: 128490.5,
+        seatLimit: 1500,
+        members: [
+          {
+            name: 'Aleksandra Wiśniewska-Kowalczyk',
+            email: 'bartholomew.fitzgerald@northwind-industries-holdings.example.com',
+            role: 'Principal Platform Reliability & Compliance Architect (EMEA / APAC)',
+            status: 'active',
+          },
+          {
+            name: 'Dr. Bartholomew Montgomery-Fitzgerald III',
+            email: 'b.montgomery-fitzgerald+billing-ops@very-long-enterprise-subdomain.corp.example.org',
+            role: null,
+            status: 'invited',
+          },
+          {
+            name: 'Jo',
+            email: 'jo@x.co',
+            role: 'Benachrichtigungseinstellungen Lead',
+            status: 'suspended',
+          },
+          {
+            name: 'Nguyễn Thị Phương Thảo',
+            email: 'phuong.thao@saigon-systems.vn',
+            role: 'Engineering Manager',
+            status: 'active',
+          },
+        ],
+      },
+      one: {
+        spend: 360,
+        seatLimit: 5,
+        members: [
+          { name: 'Hannah Lindqvist', email: 'hannah@meridian.io', role: 'Workspace Owner', status: 'active' },
+        ],
+      },
+      empty: {
+        spend: 0,
+        seatLimit: 5,
+        members: [],
+      },
+    };
+
+    const STATUS_META = {
+      active: { label: 'Active', icon: '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+      invited: { label: 'Pending', icon: '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 3.5V6L7.8 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>' },
+      suspended: { label: 'Suspended', icon: '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' },
+    };
+
+    const pluralRules = new Intl.PluralRules('en');
+    const currencyFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const numberFmt = new Intl.NumberFormat('en-US');
+
+    const params = new URLSearchParams(window.location.search);
+    let currentDataset = DATASETS[params.get('data')] ? params.get('data') : 'demo';
+    let currentFilter = 'all';
+
+    if (params.get('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    function getInitials(name) {
+      const cleaned = name.replace(/\b(Dr\.|Mr\.|Ms\.|Jr\.?|Sr\.?|II|III|IV)\b/gi, '').trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return '?';
+      const seg = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)][0]?.segment || '';
+      return parts.length === 1
+        ? seg(parts[0]).toUpperCase()
+        : (seg(parts[0]) + seg(parts[parts.length - 1])).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const region = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="var(--success-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(msg)}</span>`;
+      region.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function render() {
+      const data = DATASETS[currentDataset];
+      const filtered = currentFilter === 'all'
+        ? data.members
+        : data.members.filter((m) => m.status === currentFilter);
+
+      document.getElementById('metricSpend').textContent = currencyFmt.format(data.spend);
+      const count = data.members.length;
+      document.getElementById('metricSeats').textContent = `${numberFmt.format(count)} / ${numberFmt.format(data.seatLimit)}`;
+      const rem = Math.max(0, data.seatLimit - count);
+      document.getElementById('metricSeatsMeta').textContent = `${numberFmt.format(rem)} ${pluralRules.select(rem) === 'one' ? 'seat' : 'seats'} remaining`;
+
+      const fCount = filtered.length;
+      document.getElementById('memberCountLabel').textContent = `${numberFmt.format(fCount)} ${pluralRules.select(fCount) === 'one' ? 'member' : 'members'}`;
+      document.getElementById('exportBtn').disabled = count === 0;
+
+      const list = document.getElementById('memberList');
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <li class="empty-state">
+            <h3>No workspace members yet</h3>
+            <p>Invite teammates below to allocate seats and manage billing access.</p>
+            <button type="button" class="btn btn--primary" id="emptyInviteBtn">Invite first member</button>
+          </li>`;
+        document.getElementById('emptyInviteBtn')?.addEventListener('click', () => {
+          document.getElementById('inviteEmail').focus();
+        });
+      } else {
+        list.innerHTML = filtered.map((m, i) => {
+          const st = STATUS_META[m.status];
+          const roleHtml = m.role
+            ? `<span class="member-role" title="${escapeHtml(m.role)}">${escapeHtml(m.role)}</span>`
+            : '';
+          return `
+            <li class="member-row">
+              <div class="avatar" aria-hidden="true">${escapeHtml(getInitials(m.name))}</div>
+              <div class="member-info">
+                <span class="member-name">${escapeHtml(m.name)}</span>
+                <span class="member-email">${escapeHtml(m.email)}</span>
+                ${roleHtml}
+              </div>
+              <div class="member-meta">
+                <span class="status-badge status-badge--${m.status}">${st.icon}<span>${st.label}</span></span>
+                <button type="button" class="btn btn--tertiary btn--icon row-menu-btn" aria-label="Actions for ${escapeHtml(m.name)}" aria-haspopup="menu" data-index="${i}">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg>
+                </button>
+              </div>
+            </li>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('.stress-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.dataset === currentDataset));
+      });
+      const theme = document.documentElement.getAttribute('data-theme');
+      document.getElementById('themeToggleLabel').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+
+    // Dataset switcher
+    document.querySelectorAll('.stress-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDataset = btn.dataset.dataset;
+        const url = new URL(window.location.href);
+        url.searchParams.set('data', currentDataset);
+        try { window.history.replaceState({}, '', url); } catch {}
+        render();
+      });
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentFilter = tab.dataset.filter;
+        document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        render();
+      });
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      render();
+    });
+
+    // Width-stable copy button
+    document.getElementById('copyBillingIdBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      btn.dataset.loading = 'true';
+      showToast('Copied billing ID: cus_meridian_9481');
+      setTimeout(() => { btn.dataset.loading = 'false'; }, 1400);
+    });
+
+    // Scroll to invite
+    document.getElementById('scrollInviteBtn').addEventListener('click', () => {
+      document.getElementById('inviteEmail').focus();
+    });
+
+    // Invite form with reserved error slot & width-stable loading state
+    document.getElementById('inviteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('inviteEmail');
+      const err = document.getElementById('inviteError');
+      const btn = document.getElementById('inviteSubmitBtn');
+      const val = input.value.trim();
+
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        input.setAttribute('aria-invalid', 'true');
+        err.textContent = 'Enter a valid work email address (e.g. alex@company.com).';
+        input.focus();
+        return;
+      }
+
+      input.removeAttribute('aria-invalid');
+      err.textContent = '';
+      btn.dataset.loading = 'true';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.dataset.loading = 'false';
+        btn.disabled = false;
+        input.value = '';
+        showToast(`Invitation sent to ${val}`);
+      }, 650);
+    });
+
+    // Trigger-anchored popover
+    const popover = document.getElementById('rowPopover');
+    document.getElementById('memberList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.row-menu-btn');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      popover.style.top = `${rect.bottom + 8}px`;
+      popover.style.left = `${Math.max(16, rect.right - 200)}px`;
+      popover.hidden = false;
+      popover.dataset.entering = 'true';
+      requestAnimationFrame(() => { popover.dataset.entering = 'false'; });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.row-menu-btn') && !e.target.closest('#rowPopover')) {
+        popover.hidden = true;
+      }
+    });
+
+    popover.addEventListener('click', (e) => {
+      const item = e.target.closest('.popover-item');
+      if (!item) return;
+      popover.hidden = true;
+      showToast(`Action queued: ${item.textContent}`);
+    });
+
+    // Instant command palette (Ctrl+K / Cmd+K)
+    const cmdDialog = document.getElementById('cmdDialog');
+    const openCmd = () => {
+      if (!cmdDialog.open) {
+        cmdDialog.showModal();
+        document.getElementById('cmdInput').focus();
+      }
+    };
+    document.getElementById('openCmdBtn').addEventListener('click', openCmd);
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmd();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+---
+name: dieter
+description: UI design director and router. Use when designing, redesigning, or auditing web interfaces across tokens, layout, states, motion, and edge cases.
+---
+
+Disciplined, functional UI craft ("less, but better"): clear signifiers, 4px rhythm, single-family typography, restrained tonal color, complete states, and compositor-only motion. Works standalone; reads `PRODUCT.md` and `DESIGN.md` when present.
+
+## Workflow
+
+### 1. Resolve context and visitor mode
+Check the project root for `PRODUCT.md`, `DESIGN.md`, and existing theme tokens. Honor confirmed brand commitments; if none exist, proceed standalone without blocking.
+
+Pick the **Visitor Mode** for the specific surface (not the whole product):
+
+| Mode | Surfaces | Priority |
+| --- | --- | --- |
+| **Operate** | App UI, dashboards, settings, editors, tables | Scanability, consistency, dense clarity, instant feedback |
+| **Read** | Docs, guides, articles, changelogs | Measure (`50–75ch`), typographic rhythm, calm navigation |
+| **Persuade** | Landing pages, pricing, campaigns | Clear visual hierarchy, Z-pattern focus, earned contrast |
+| **Experience** | Portfolios, showcases, galleries | Content leads; interface chrome recedes |
+
+Default to **Operate** for tools and **Read** for documentation.
+
+**Completion criterion:** Surface mode is named and incumbent tokens/artifacts (or greenfield status) are confirmed before editing.
+
+### 2. Route to the owning skill
+Each principle has one single source of truth. Invoke or read the skill that owns the task:
+
+| Task branch | Owning skill | Principles owned |
+| --- | --- | --- |
+| Color ramps, neutrals, light/dark depth, image scrims | `dieter-tokens` | P5 Color, P6 Depth, P9 Overlays |
+| Hierarchy, action tiers, 4px grid, typography, zero-CLS | `dieter-layout` | P2 Hierarchy, P3 Layout, P4 Type |
+| Affordances, cursors, states, `<100ms` feedback, popovers | `dieter-interact` | P1 Affordances, P7 Interactive Elements |
+| Micro-interactions, frequency gate, curves, animation cleanup | `dieter-motion` | P8 Micro-interactions |
+| Two-pass code & visual review with `/20` score | `dieter-audit` | All 9 + Craft Floor |
+| Worst-case data fixtures, overflow, zoom, interactive shifts | `dieter-stress` | Hardening & CLS stress-test |
+
+For a full new surface, compose in order: `dieter-tokens` → `dieter-layout` → `dieter-interact` → `dieter-motion` → `dieter-audit`.
+
+### 3. Hold the craft floor
+Before writing UI code, read [references/craft-floor.md](references/craft-floor.md) for the non-negotiable mechanical baseline and browser-surface polish.
+
+### 4. Verify in bounded passes
+Build the requested surface completely, run one batched inspection covering desktop and mobile (plus dark mode when supported), fix every finding in one batch, confirm with at most one follow-up pass, and stop.
+
+**Completion criterion:** All owning skills' criteria pass, craft floor holds, and bounded verification is green without open-ended polishing loops.
+
+## Disclosed References
+
+- Need the compact numeric table across all 9 principles? Read [references/principles.md](references/principles.md).
+- Editing UI code or reviewing anti-slop defaults? Read [references/craft-floor.md](references/craft-floor.md).
+- Working in a repo that uses `PRODUCT.md` or `DESIGN.md`? Read [references/design-docs.md](references/design-docs.md).
