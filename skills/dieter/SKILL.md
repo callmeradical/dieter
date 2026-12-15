@@ -1,6 +1,6 @@
 ---
 name: dieter
-description: UI design director and router. Use when designing, redesigning, or auditing web interfaces across tokens, layout, states, motion, and edge cases.
+description: UI design director, Stitch → Lookfeel → Dieter workflow, and mechanical craft system across tokens, layout, states, motion, audits, and stress tests.
 ---
 
 Disciplined, functional UI craft ("less, but better"): clear signifiers, 4px rhythm, single-family typography, restrained tonal color, complete states, and compositor-only motion. Works standalone; reads `PRODUCT.md` and `DESIGN.md` when present.
@@ -28,6 +28,7 @@ Each principle has one single source of truth under `references/`. Read only the
 
 | Task branch | Owning module | Principles owned |
 | --- | --- | --- |
+| New app / design system end-to-end (Stitch → Lookfeel → Dieter) | [references/stitch-lookfeel-workflow.md](references/stitch-lookfeel-workflow.md) | Full 5-stage visual creation loop |
 | Color ramps, neutrals, light/dark depth, image scrims | [references/tokens.md](references/tokens.md) | P5 Color, P6 Depth, P9 Overlays |
 | Hierarchy, action tiers, 4px grid, typography, zero-CLS | [references/layout.md](references/layout.md) | P2 Hierarchy, P3 Layout, P4 Type |
 | Affordances, cursors, states, `<100ms` feedback, popovers | [references/interact.md](references/interact.md) | P1 Affordances, P7 Interactive Elements |
@@ -51,4 +52,5 @@ Build the requested surface completely, run one batched inspection covering desk
 
 - Need the compact numeric table across all 9 principles? Read [references/principles.md](references/principles.md).
 - Editing UI code or reviewing anti-slop defaults? Read [references/craft-floor.md](references/craft-floor.md).
+- Building a new app or design system end-to-end with Stitch MCP + Lookfeel? Read [references/stitch-lookfeel-workflow.md](references/stitch-lookfeel-workflow.md).
 - Working in a repo that uses `PRODUCT.md` or `DESIGN.md`? Read [references/design-docs.md](references/design-docs.md).

@@ -2,10 +2,11 @@
 
 > *"Less, but better."*
 
-**Dieter** is a standalone, zero-dependency **unified AI agent skill** (with **6 progressive-disclosure modules** and **3 deterministic CLI tools**) for designing, building, auditing, and stress-testing disciplined web interfaces.
+**Dieter** is a standalone, zero-dependency **unified AI agent skill** (with **7 progressive-disclosure modules** — including the **Stitch → Lookfeel → Dieter** creation loop — and **3 deterministic CLI tools**) for designing, building, auditing, and stress-testing disciplined web interfaces.
 
 It turns foundational UI/UX design craft into repeatable agent workflows—combining:
 - **9 Foundational UI/UX Design Principles** (documented below)
+- **Stitch → Lookfeel → Dieter Workflow** — Stitch MCP visual exploration → Dieter OKLCH tokens & mechanical build → Lookfeel Playwright 4-axis visual studio (`≥ 4.50 / 5.0`) → Dieter `/20` audit & worst-case stress-testing
 - **Design Engineering Craft** — frequency-gated motion, strong custom curves, compositor-only animations, tactile `:active` feedback, worst-case realistic data stress-testing, and zero-CLS discipline
 - **Structured Design Operations** — Visitor Modes (`Operate` / `Read` / `Persuade` / `Experience`), non-negotiable Craft Floor, two-pass isolated `/20` audits, bounded inspection passes, and optional `PRODUCT.md` / `DESIGN.md` support
 - **Agent-First Documentation** — single source of truth per principle, progressive disclosure, checkable completion criteria, and a **21-word** always-on context footprint (single `dieter` skill entry)
@@ -79,6 +80,7 @@ Every module in Dieter traces back to one or more of these nine principles:
 | Module | Role | Principles Owned | Bundled Scripts |
 | --- | --- | --- | --- |
 | [`dieter`](skills/dieter/SKILL.md) | Design director, Visitor Mode & router | Craft Floor + Master Index | — |
+| [`stitch-lookfeel-workflow.md`](skills/dieter/references/stitch-lookfeel-workflow.md) | End-to-end Stitch MCP → Lookfeel → Dieter creation loop | Full 5-stage visual loop | — |
 | [`tokens.md`](skills/dieter/references/tokens.md) | Color ramps, light/dark depth, image scrims | P5 Color, P6 Depth, P9 Overlays | `ramp.mjs`, `contrast.mjs` |
 | [`layout.md`](skills/dieter/references/layout.md) | Hierarchy, 4px grid, typography, zero-CLS | P2 Hierarchy, P3 Layout, P4 Type | — |
 | [`interact.md`](skills/dieter/references/interact.md) | Affordances, full state matrix, `<100ms` feedback | P1 Affordances, P7 States | — |
