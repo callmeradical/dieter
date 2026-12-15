@@ -1,7 +1,4 @@
----
-name: dieter-layout
-description: Visual hierarchy, 4px spacing grids, single-family typography, and zero layout shift. Use when composing screens, action tiers, spacing rhythm, type scales, or fixing CLS.
----
+# Dieter — Hierarchy, 4px Layout & Typography
 
 Turns product priority into unmistakable visual order, disciplined 4px spatial rhythm, single-family typography, and shift-free layouts. Owns **Principle 2 (Visual Hierarchy)**, **Principle 3 (Layout & Whitespace)**, and **Principle 4 (Typography)**.
 
@@ -47,6 +44,6 @@ Make final geometry known before fonts, media, or async data arrive — solve ro
 - Reserve validation error height below form fields and keep fixed `min-width` on buttons whose labels change (`Save` → `Saving…` → `Saved`).
 - Apply `scrollbar-gutter: stable` on scroll containers so opening dialogs never shifts the page horizontally.
 
-Need CSS custom properties for the 4px scale, typography roles, or the full CLS cause-to-fix table? Read [references/type-and-spacing.md](references/type-and-spacing.md).
+Need CSS custom properties for the 4px scale, typography roles, or the full CLS cause-to-fix table? Read [type-and-spacing.md](type-and-spacing.md).
 
 **Completion criterion:** Slow-load, async updates, form errors, and label swaps produce zero unintended layout jump across mobile (`390px`) and desktop (`1440px`).

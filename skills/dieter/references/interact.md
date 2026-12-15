@@ -1,7 +1,4 @@
----
-name: dieter-interact
-description: Interactive affordances, full component states, and immediate feedback. Use when building buttons, forms, tabs, popovers, tooltips, loading indicators, or error/empty states.
----
+# Dieter — Affordances, States & Interactive Elements
 
 Builds honest, unmistakable, tactile controls with complete state coverage and sub-100ms feedback. Owns **Principle 1 (Affordances & Signifiers)** and **Principle 7 (Interactive Elements)**.
 
@@ -44,6 +41,6 @@ Confirm user actions immediately so clicks never feel dropped:
 - **Locale-safe formatting:** Pluralize with `Intl.PluralRules` and format numbers with `Intl.NumberFormat`.
 - **Proven primitives:** Reach for accessible headless libraries (Base UI, Radix, React Aria, Sonner, Vaul) for dialogs, menus, toasts, and drawers rather than hand-rolling `<div>` widgets.
 
-Need CSS/HTML templates for the 3-tier button system, form fields, active tabs, or origin-aware popovers? Read [references/component-states.md](references/component-states.md).
+Need CSS/HTML templates for the 3-tier button system, form fields, active tabs, or origin-aware popovers? Read [component-states.md](component-states.md).
 
 **Completion criterion:** Clicks acknowledge within `100ms`, popovers anchor to triggers and escape clipping ancestors, and icons/text stay aligned under tight widths.

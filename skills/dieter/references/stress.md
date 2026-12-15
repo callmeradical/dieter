@@ -1,7 +1,4 @@
----
-name: dieter-stress
-description: Adversarial UI stress-testing with worst-case data and shift checks. Use when hardening components against long text, empty states, zoom, or CLS.
----
+# Dieter — Adversarial UI Stress-Testing
 
 Exposes breaks that clean demo data hides: overflowing names, unbreakable emails, broken pluralization, missing optional fields, extreme counts, narrow viewports, 200% zoom, and post-interaction layout shifts. Reports first and stops before editing unless `+ fix` is requested.
 
@@ -13,7 +10,7 @@ Inspect the target component/screen and list every rendered value — including 
 **Completion criterion:** Every rendered value appears in the field table with its source, optionality, and either a verified limit or `"no limit found"`.
 
 ### 2. Build realistic worst-case fixtures at the data boundary
-Load [references/worst-case-catalog.md](references/worst-case-catalog.md) and construct plausible production fixtures (realistic long names, real email shapes, real schema limits — never contrived `"aaaa..."` strings) through the same mock/prop/fixture boundary used by demo data. Spread different failure shapes across the first visible rows and include:
+Load [worst-case-catalog.md](worst-case-catalog.md) and construct plausible production fixtures (realistic long names, real email shapes, real schema limits — never contrived `"aaaa..."` strings) through the same mock/prop/fixture boundary used by demo data. Spread different failure shapes across the first visible rows and include:
 - **Worst case** (long names, unbreakable emails, missing optional fields, tall scripts, large numbers)
 - **Empty** (`0` items / no-results state)
 - **One** (`1` item — exposes `"1 members"` pluralization bugs)
@@ -37,7 +34,7 @@ Also exercise interactive layout-shift triggers:
 - Hover links/tabs (check for bold-on-hover width jitter)
 - Open dialogs/menus (check for scrollbar-removal page shift)
 
-Look up every break's root cause and fix in [references/worst-case-catalog.md](references/worst-case-catalog.md).
+Look up every break's root cause and fix in [worst-case-catalog.md](worst-case-catalog.md).
 
 ### 5. Report and stop (unless `+ fix` was requested)
 Output three parts, then stop so the user decides design trade-offs:

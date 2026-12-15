@@ -7,10 +7,10 @@ import {
   generatePalette,
   hexToOklch,
   relativeLuminance,
-} from '../skills/dieter-tokens/scripts/ramp.mjs';
+} from '../skills/dieter/scripts/ramp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPT = path.join(ROOT, 'skills/dieter-tokens/scripts/ramp.mjs');
+const SCRIPT = path.join(ROOT, 'skills/dieter/scripts/ramp.mjs');
 
 test('ramp generates 11 monotonic stops across diverse hues', () => {
   const stops = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];

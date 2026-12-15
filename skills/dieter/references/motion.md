@@ -1,7 +1,4 @@
----
-name: dieter-motion
-description: Purposeful UI micro-interactions, motion gating, curves, and animation cleanup. Use when adding, tuning, or stripping transitions, springs, drawers, toasts, or hover effects.
----
+# Dieter — Purposeful Micro-Interactions & Motion
 
 Builds crisp, compositor-only micro-interactions and strips sluggish or decorative motion. Owns **Principle 8 (Micro-interactions)**.
 
@@ -56,8 +53,8 @@ Include both media queries in the same edit:
 - `@media (hover: hover) and (pointer: fine)`: gate hover motion so touch taps never trigger sticky hover states.
 
 ### Branch: Removing gratuitous animations
-Asked to strip noisy motion (scroll reveals on every section, keyboard transitions, infinite decorative pulses, `transition: all`)? Read the removal gate and hazard checklist in [references/motion-recipes.md](references/motion-recipes.md) before deleting so hidden `opacity: 0` start states, `onAnimationEnd`/`onExitComplete` hooks, and focus timing stay safe.
+Asked to strip noisy motion (scroll reveals on every section, keyboard transitions, infinite decorative pulses, `transition: all`)? Read the removal gate and hazard checklist in [motion-recipes.md](motion-recipes.md) before deleting so hidden `opacity: 0` start states, `onAnimationEnd`/`onExitComplete` hooks, and focus timing stay safe.
 
-Need copy-ready CSS/Motion recipes (button press, `@starting-style` toast, hold-to-delete `clip-path`, stagger caps, drag velocity)? Read [references/motion-recipes.md](references/motion-recipes.md).
+Need copy-ready CSS/Motion recipes (button press, `@starting-style` toast, hold-to-delete `clip-path`, stagger caps, drag velocity)? Read [motion-recipes.md](motion-recipes.md).
 
 **Completion criterion:** Every animation passes the frequency and purpose gates, uses explicit compositor-only properties and strong custom curves within duration budget, and ships with reduced-motion and fine-pointer gating.

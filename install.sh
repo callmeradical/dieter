@@ -14,8 +14,9 @@ usage() {
   cat <<'EOF'
 Usage: ./install.sh [options]
 
-Symlinks all Dieter skills (skills/dieter*) into local agent harness skill
-directories (~/.agents/skills, ~/.gemini/skills, ~/.claude/skills).
+Symlinks the unified Dieter skill (skills/dieter) into local agent harness skill
+directories (~/.agents/skills, ~/.gemini/config/skills, ~/.claude/skills) and
+cleans up any retired dieter-* sub-skill symlinks pointing into this repo.
 
 Options:
   --targets <dirs>   Comma-separated list of target skill directories
@@ -68,7 +69,7 @@ if [[ -n "$EXPLICIT_TARGETS" ]]; then
 else
   DEFAULT_TARGETS=(
     "$HOME/.agents/skills"
-    "$HOME/.gemini/skills"
+    "$HOME/.gemini/config/skills"
     "$HOME/.claude/skills"
   )
   for t in "${DEFAULT_TARGETS[@]}"; do
@@ -97,6 +98,34 @@ if [[ ${#SKILLS[@]} -eq 0 ]]; then
 fi
 
 ERRORS=0
+RETIRED_SKILLS=(
+  "dieter-audit"
+  "dieter-interact"
+  "dieter-layout"
+  "dieter-motion"
+  "dieter-stress"
+  "dieter-tokens"
+)
+
+cleanup_retired() {
+  local dir="$1"
+  [[ -d "$dir" ]] || return 0
+  for old in "${RETIRED_SKILLS[@]}"; do
+    local dest="$dir/$old"
+    if [[ -L "$dest" ]]; then
+      local link_target
+      link_target="$(readlink "$dest")"
+      if [[ "$link_target" == "$SKILLS_DIR/$old" ]]; then
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+          echo "[dry-run] unlink retired $dest"
+        else
+          rm "$dest"
+          echo "[removed retired] $dest"
+        fi
+      fi
+    fi
+  done
+}
 
 for target in "${TARGETS[@]}"; do
   # Expand leading ~ if user passed literal ~ in --targets
@@ -107,6 +136,7 @@ for target in "${TARGETS[@]}"; do
       echo "[skip] $target (missing)"
       continue
     fi
+    cleanup_retired "$target"
     for skill in "${SKILLS[@]}"; do
       dest="$target/$skill"
       src="$SKILLS_DIR/$skill"
@@ -134,6 +164,8 @@ for target in "${TARGETS[@]}"; do
       mkdir -p "$target"
     fi
   fi
+
+  cleanup_retired "$target"
 
   for skill in "${SKILLS[@]}"; do
     src="$SKILLS_DIR/$skill"

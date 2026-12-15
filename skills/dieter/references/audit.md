@@ -1,7 +1,4 @@
----
-name: dieter-audit
-description: Two-pass UI principle audit and static scanner. Use when reviewing or scoring web UI code against the 9 Dieter principles.
----
+# Dieter — Two-Pass UI Principle Audit
 
 Runs an isolated two-pass review (visual/structural judgment separated from deterministic static scanning) against all 9 Dieter Principles and the Craft Floor. Reports findings and stops before editing unless fixes were explicitly requested.
 
@@ -33,9 +30,9 @@ Verify every reported finding in source context; call out and discard any verifi
 **Completion criterion:** Every mechanical finding is verified against source code and categorized as confirmed or false positive.
 
 ### 3. Synthesize the `/20` report
-Consult [references/rubric.md](references/rubric.md) for the exact 0–20 scoring criteria, rating bands, and P0–P3 severity rules. Output in this exact structure:
+Consult [rubric.md](rubric.md) for the exact 0–20 scoring criteria, rating bands, and P0–P3 severity rules. Output in this exact structure:
 1. **Audit Health Score (`/20`):** Table scoring Principles 1–9 (0–2 each) + Craft Floor (0–2) with rating band.
-2. **Findings by Severity (`P0–P3`):** Each finding lists severity, `file:line`, principle, user impact, and owning Dieter skill (`dieter-tokens`, `dieter-layout`, `dieter-interact`, `dieter-motion`, `dieter-stress`).
+2. **Findings by Severity (`P0–P3`):** Each finding lists severity, `file:line`, principle, user impact, and owning Dieter module ([tokens.md](tokens.md), [layout.md](layout.md), [interact.md](interact.md), [motion.md](motion.md), [stress.md](stress.md)).
 3. **Concrete Patch Table:** Single markdown table with exact columns `| Before | After | Why |`, one row per code defect.
 4. **Positive Findings:** Concrete practices already working well that fixes must preserve.
 

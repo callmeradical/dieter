@@ -1,7 +1,4 @@
----
-name: dieter-tokens
-description: Color ramps, light/dark depth elevation, and image scrim overlays. Use when defining palettes, themes, surface elevation, semantic tokens, or text over photography.
----
+# Dieter — Tokens, Color, Depth & Overlays
 
 Builds systematic color palettes, opposite light/dark depth architectures, and WCAG-verified image overlays. Owns **Principle 5 (Color Theory)**, **Principle 6 (Dark Mode & Depth)**, and **Principle 9 (Overlays)**.
 
@@ -38,7 +35,7 @@ Place text in the lowest-detail region of the image, then apply either:
 - An **eased multi-stop directional scrim** (e.g. `rgba(0,0,0,0.75)` behind text tapering smoothly to `0` across the subject so no hard edge bands appear).
 - A **progressive `backdrop-filter: blur()`** (`≤20px` cap for Safari performance) paired with a subtle gradient behind nav bars or captions.
 
-Need production CSS for light/dark elevation tokens, eased scrim gradients, or progressive blur masks? Read [references/scrims-and-depth.md](references/scrims-and-depth.md).
+Need production CSS for light/dark elevation tokens, eased scrim gradients, or progressive blur masks? Read [scrims-and-depth.md](scrims-and-depth.md).
 
 ### 4. Verify WCAG AA contrast on every pair
 Run the contrast evaluator on text/surface pairs and worst-case scrim regions (test white text over a `#FFFFFF` worst-case photo highlight behind your scrim; run with `--help` for `--json` and `--strict`):

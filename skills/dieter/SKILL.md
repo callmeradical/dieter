@@ -23,19 +23,21 @@ Default to **Operate** for tools and **Read** for documentation.
 
 **Completion criterion:** Surface mode is named and incumbent tokens/artifacts (or greenfield status) are confirmed before editing.
 
-### 2. Route to the owning skill
-Each principle has one single source of truth. Invoke or read the skill that owns the task:
+### 2. Load only the owning module
+Each principle has one single source of truth under `references/`. Read only the module(s) needed for the task:
 
-| Task branch | Owning skill | Principles owned |
+| Task branch | Owning module | Principles owned |
 | --- | --- | --- |
-| Color ramps, neutrals, light/dark depth, image scrims | `dieter-tokens` | P5 Color, P6 Depth, P9 Overlays |
-| Hierarchy, action tiers, 4px grid, typography, zero-CLS | `dieter-layout` | P2 Hierarchy, P3 Layout, P4 Type |
-| Affordances, cursors, states, `<100ms` feedback, popovers | `dieter-interact` | P1 Affordances, P7 Interactive Elements |
-| Micro-interactions, frequency gate, curves, animation cleanup | `dieter-motion` | P8 Micro-interactions |
-| Two-pass code & visual review with `/20` score | `dieter-audit` | All 9 + Craft Floor |
-| Worst-case data fixtures, overflow, zoom, interactive shifts | `dieter-stress` | Hardening & CLS stress-test |
+| Color ramps, neutrals, light/dark depth, image scrims | [references/tokens.md](references/tokens.md) | P5 Color, P6 Depth, P9 Overlays |
+| Hierarchy, action tiers, 4px grid, typography, zero-CLS | [references/layout.md](references/layout.md) | P2 Hierarchy, P3 Layout, P4 Type |
+| Affordances, cursors, states, `<100ms` feedback, popovers | [references/interact.md](references/interact.md) | P1 Affordances, P7 Interactive Elements |
+| Micro-interactions, frequency gate, curves, animation cleanup | [references/motion.md](references/motion.md) | P8 Micro-interactions |
+| Two-pass code & visual review with `/20` score | [references/audit.md](references/audit.md) | All 9 + Craft Floor |
+| Worst-case data fixtures, overflow, zoom, interactive shifts | [references/stress.md](references/stress.md) | Hardening & CLS stress-test |
 
-For a full new surface, compose in order: `dieter-tokens` → `dieter-layout` → `dieter-interact` → `dieter-motion` → `dieter-audit`.
+For a full new surface, compose in order: `tokens` → `layout` → `interact` → `motion` → `audit`.
+
+Bundled CLI utilities (relative to this skill directory): `scripts/ramp.mjs`, `scripts/contrast.mjs`, `scripts/audit.mjs`.
 
 ### 3. Hold the craft floor
 Before writing UI code, read [references/craft-floor.md](references/craft-floor.md) for the non-negotiable mechanical baseline and browser-surface polish.

@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INSTALL = path.join(ROOT, 'install.sh');
-const EXPECTED_SKILLS = [
-  'dieter',
+const EXPECTED_SKILLS = ['dieter'];
+const RETIRED_SKILLS = [
   'dieter-audit',
   'dieter-interact',
   'dieter-layout',
@@ -32,8 +32,16 @@ test('install.sh supports dry-run, install, idempotency, conflict protection, an
     assert.match(dryOut, /\[dry-run\] link/);
     assert.equal(fs.existsSync(t1), false);
 
-    // 2. Real install links all 7 skills in both targets
+    // 2. Real install links the unified dieter skill and cleans up retired dieter-* links
+    fs.mkdirSync(t1, { recursive: true });
+    for (const old of RETIRED_SKILLS) {
+      fs.symlinkSync(path.join(ROOT, 'skills', old), path.join(t1, old));
+    }
     execFileSync(INSTALL, ['--targets', targets], { encoding: 'utf8' });
+    for (const old of RETIRED_SKILLS) {
+      assert.equal(fs.existsSync(path.join(t1, old)), false);
+      assert.throws(() => fs.lstatSync(path.join(t1, old)));
+    }
     for (const target of [t1, t2]) {
       for (const skill of EXPECTED_SKILLS) {
         const dest = path.join(target, skill);

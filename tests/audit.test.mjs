@@ -5,10 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { scanContent, auditPaths } from '../skills/dieter-audit/scripts/audit.mjs';
+import { scanContent, auditPaths } from '../skills/dieter/scripts/audit.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPT = path.join(ROOT, 'skills/dieter-audit/scripts/audit.mjs');
+const SCRIPT = path.join(ROOT, 'skills/dieter/scripts/audit.mjs');
 
 const BAD_CSS = `
 .card {

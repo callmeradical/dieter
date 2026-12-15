@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluateContrast } from '../skills/dieter-tokens/scripts/contrast.mjs';
+import { evaluateContrast } from '../skills/dieter/scripts/contrast.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPT = path.join(ROOT, 'skills/dieter-tokens/scripts/contrast.mjs');
+const SCRIPT = path.join(ROOT, 'skills/dieter/scripts/contrast.mjs');
 
 test('contrast evaluates known WCAG 2.1 reference pairs', () => {
   const max = evaluateContrast({ fg: '#000000', bg: '#FFFFFF' });
